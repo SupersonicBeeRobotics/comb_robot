@@ -37,7 +37,10 @@ SOFTWARE.
         args="jimmbot_controller/jimmbot_joint_publisher 
               jimmbot_controller/jimmbot_velocity_controller 
               jimmbot_controller/kinect_front_position_controller 
-              jimmbot_controller/kinect_back_position_controller"/>
+              jimmbot_controller/kinect_back_position_controller" >
+    <!-- Disable direct publishing the odom to tf -->
+    <param name="enable_odom_tf" type="bool" value="false" />
+  </node>
 
   <!-- Load localization configuration -->
   <rosparam command="load" file="$(find jimmbot_controller)/config/localization.yaml" />
