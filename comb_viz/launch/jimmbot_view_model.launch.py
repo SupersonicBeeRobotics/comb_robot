@@ -7,6 +7,7 @@ from launch_ros.substitutions import FindPackageShare
 
 
 def generate_launch_description():
+    """View robot model structure in RViz (no simulation, no controllers)."""
     rviz_config = PathJoinSubstitution(
         [FindPackageShare('jimmbot_viz'), 'rviz', 'jimmbot_model.rviz']
     )
@@ -15,13 +16,23 @@ def generate_launch_description():
     )
 
     return LaunchDescription([
-        DeclareLaunchArgument('use_sim_time', default_value='false'),
+        DeclareLaunchArgument(
+            'use_sim_time',
+            default_value='false',
+            description='Use simulation time (typically false for static model view).',
+        ),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(description_launch),
             launch_arguments={
                 'use_sim_time': LaunchConfiguration('use_sim_time'),
-                'enable_control': 'false',
             }.items(),
+        ),
+        Node(
+            package='joint_state_publisher',
+            executable='joint_state_publisher',
+            name='joint_state_publisher',
+            output='screen',
+            parameters=[{'use_sim_time': LaunchConfiguration('use_sim_time')}],
         ),
         Node(
             package='rviz2',
