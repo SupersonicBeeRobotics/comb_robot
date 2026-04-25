@@ -3,27 +3,27 @@ jimmbot_viz
 
 jimmBOT visualization package for the mhRobotics jimmBOT. Available launch files:
 
- - view_model.launch : Model visualization of jimmBOT with no controllers.
- - view_robot.launch : Robot visualization with sensors and controllers.
+- jimmbot_view_model.launch.py : Standalone model visualization in RViz2.
+- jimmbot_view_robot.launch.py : RViz2 visualization for a running robot or simulation.
+- jimmbot_view_gz.launch.py : Start Gazebo Sim and RViz2 together.
 
 Instructions:
 
-Model visualization can be launched standalone. Only RVIZ will be oppened and you can rotate wheels with GUI Joint State Publisher.
+Model visualization can be launched standalone. It starts robot_state_publisher from jimmbot_description and opens RViz2.
 
 ```bash
-roslaunch jimmbot_viz view_model.launch
+ros2 launch jimmbot_viz jimmbot_view_model.launch.py
 ```
 
-Robot visualization should be launched after the Simulation is started or Real robot is brought up. RVIZ will then be oppened and you can see the visualization of sensors and everything else either from Simulation or Real Robot.
+Robot visualization should be launched after the simulation is started or the real robot is brought up.
 
 Real robot
 ```bash
-1. roslaunch jimmbot_bringup jimmbot_robot.launch
-2. roslaunch jimmbot_viz view_robot.launch
+1. Start the robot bringup.
+2. ros2 launch jimmbot_viz jimmbot_view_robot.launch.py
 ```
 
 Simulation
 ```bash
-1. roslaunch jimmbot_gazebo jimmbot_empty_world.launch
-2. roslaunch jimmbot_viz view_robot.launch
+ros2 launch jimmbot_viz jimmbot_view_gz.launch.py
 ```
