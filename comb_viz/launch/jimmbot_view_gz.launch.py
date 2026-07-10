@@ -1,5 +1,6 @@
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, OpaqueFunction
+from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
 from launch_ros.substitutions import FindPackageShare
@@ -56,6 +57,11 @@ def generate_launch_description():
             default_value='true',
             description='Bridge sensor topics from Gazebo to ROS 2.',
         ),
+        DeclareLaunchArgument(
+            'start_rviz',
+            default_value='true',
+            description='Start RViz when true.',
+        ),
         OpaqueFunction(function=_include_gazebo_launch, args=[gazebo_launch]),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(view_robot_launch),
@@ -63,5 +69,6 @@ def generate_launch_description():
                 'use_sim_time': 'true',
                 'start_description': 'false',
             }.items(),
+            condition=IfCondition(LaunchConfiguration('start_rviz')),
         ),
     ])
