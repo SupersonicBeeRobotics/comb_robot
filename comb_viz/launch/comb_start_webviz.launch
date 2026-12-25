@@ -2,7 +2,7 @@
 <!-- 
 MIT License
 
-@file      jimmbot_start_webviz.launch
+@file      comb_start_webviz.launch
 @author    Mergim Halimi (m.halimi123@gmail.com)
 @copyright Copyright (c) 2021, mhRobotics, Inc., All rights reserved.
 
@@ -27,7 +27,7 @@ SOFTWARE.
 <launch>
 
   <!-- Start webviz docker image -->
-  <node name="webviz_docker_start" pkg="jimmbot_viz" type="webviz_docker_start.sh" />
+  <node name="webviz_docker_start" pkg="comb_viz" type="webviz_docker_start.sh" />
 
   <!-- Start rosbridge -->
   <include file="$(find rosbridge_server)/launch/rosbridge_websocket.launch" > 
@@ -37,4 +37,3 @@ SOFTWARE.
   <!-- Make sure the custom domain is configured -->
 
 </launch>
-0

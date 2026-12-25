@@ -10,10 +10,10 @@ from launch_ros.substitutions import FindPackageShare
 def generate_launch_description():
     """View real robot or robot from external source in RViz."""
     rviz_config = PathJoinSubstitution(
-        [FindPackageShare('jimmbot_viz'), 'rviz', 'jimmbot_robot.rviz']
+        [FindPackageShare('comb_viz'), 'rviz', 'comb_robot.rviz']
     )
     description_launch = PathJoinSubstitution(
-        [FindPackageShare('jimmbot_description'), 'launch', 'description.launch.py']
+        [FindPackageShare('comb_description'), 'launch', 'description.launch.py']
     )
 
     return LaunchDescription([
@@ -25,7 +25,7 @@ def generate_launch_description():
         DeclareLaunchArgument(
             'start_description',
             default_value='false',
-            description='Start robot_state_publisher from jimmbot_description if true.'
+            description='Start robot_state_publisher from comb_description if true.'
             ' Set to false if robot_state_publisher is running elsewhere (e.g., on real robot).',
         ),
         IncludeLaunchDescription(
@@ -38,7 +38,7 @@ def generate_launch_description():
         Node(
             package='rviz2',
             executable='rviz2',
-            name='jimmbot_robot_rviz',
+            name='comb_robot_rviz',
             output='screen',
             arguments=['-d', rviz_config],
             parameters=[{'use_sim_time': LaunchConfiguration('use_sim_time')}],

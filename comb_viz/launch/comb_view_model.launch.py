@@ -9,10 +9,10 @@ from launch_ros.substitutions import FindPackageShare
 def generate_launch_description():
     """View robot model structure in RViz (no simulation, no controllers)."""
     rviz_config = PathJoinSubstitution(
-        [FindPackageShare('jimmbot_viz'), 'rviz', 'jimmbot_model.rviz']
+        [FindPackageShare('comb_viz'), 'rviz', 'comb_model.rviz']
     )
     description_launch = PathJoinSubstitution(
-        [FindPackageShare('jimmbot_description'), 'launch', 'description.launch.py']
+        [FindPackageShare('comb_description'), 'launch', 'description.launch.py']
     )
 
     return LaunchDescription([
@@ -37,7 +37,7 @@ def generate_launch_description():
         Node(
             package='rviz2',
             executable='rviz2',
-            name='jimmbot_model_rviz',
+            name='comb_model_rviz',
             output='screen',
             arguments=['-d', rviz_config],
             parameters=[{'use_sim_time': LaunchConfiguration('use_sim_time')}],

@@ -29,20 +29,20 @@ def _include_gazebo_launch(context, gazebo_launch):
 def generate_launch_description():
     """Launch Gazebo simulator with robot visualization in RViz."""
     gazebo_launch = PathJoinSubstitution(
-        [FindPackageShare('jimmbot_gazebo'), 'launch', LaunchConfiguration('gazebo_launch')]
+        [FindPackageShare('comb_simulation'), 'launch', LaunchConfiguration('gazebo_launch')]
     )
     view_robot_launch = PathJoinSubstitution(
-        [FindPackageShare('jimmbot_viz'), 'launch', 'jimmbot_view_robot.launch.py']
+        [FindPackageShare('comb_viz'), 'launch', 'comb_view_robot.launch.py']
     )
 
     return LaunchDescription([
         DeclareLaunchArgument(
             'gazebo_launch',
-            default_value='jimmbot_empty_world.launch.py',
-            description='Gazebo launch file from jimmbot_gazebo to include.'
-            ' Options: jimmbot_empty_world.launch.py, jimmbot_simple_world.launch.py',
+            default_value='comb_empty_world.launch.py',
+            description='Gazebo launch file from comb_simulation to include.'
+            ' Options: comb_empty_world.launch.py, comb_simple_world.launch.py',
         ),
-        DeclareLaunchArgument('robot_namespace', default_value='jimmbot'),
+        DeclareLaunchArgument('robot_namespace', default_value='comb_robot'),
         DeclareLaunchArgument('x', default_value='0.0'),
         DeclareLaunchArgument('y', default_value='0.0'),
         DeclareLaunchArgument('z', default_value='1.0'),
