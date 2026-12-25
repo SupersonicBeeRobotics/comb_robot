@@ -2,7 +2,7 @@
 <!-- 
 MIT License
 
-@file      jimmbot_rtabmap.launch
+@file      comb_explorer.launch
 @author    Mergim Halimi (m.halimi123@gmail.com)
 @copyright Copyright (c) 2021, mhRobotics, Inc., All rights reserved.
 
@@ -25,10 +25,5 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  --> 
 <launch>
-
-  <include file="$(find jimmbot_navigation)/launch/rtabmap.launch" />
-
-  <arg default="$(find jimmbot_viz)/rviz/jimmbot_rtabmap.rviz" name="rvizconfig" />
-  <node name="rviz" pkg="rviz" type="rviz" args="-d $(arg rvizconfig)" />
-
+  
 </launch>

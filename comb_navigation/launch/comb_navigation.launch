@@ -2,7 +2,7 @@
 <!-- 
 MIT License
 
-@file      jimmbot_navigation.launch
+@file      comb_navigation.launch
 @author    Mergim Halimi (m.halimi123@gmail.com)
 @copyright Copyright (c) 2021, mhRobotics, Inc., All rights reserved.
 
@@ -26,18 +26,18 @@ SOFTWARE.
  -->
 <launch>
 
-  <arg name="map_file" default="$(find jimmbot_navigation)/maps/map.yaml" />
+  <arg name="map_file" default="$(find comb_navigation)/maps/map.yaml" />
   <arg name="move_forward_only" default="false" />
 
   <node pkg="map_server" name="map_server" type="map_server" args="$(arg map_file)" />
 
-  <include file="$(find jimmbot_navigation)/launch/amcl.launch" />
+  <include file="$(find comb_navigation)/launch/amcl.launch" />
 
-  <include file="$(find jimmbot_navigation)/launch/move_base.launch">
+  <include file="$(find comb_navigation)/launch/move_base.launch">
     <arg name="move_forward_only" value="$(arg move_forward_only)" />
   </include>
 
-  <arg default="$(find jimmbot_viz)/rviz/jimmbot_navigation.rviz" name="rvizconfig" />
+  <arg default="$(find comb_viz)/rviz/comb_navigation.rviz" name="rvizconfig" />
   <node name="rviz" pkg="rviz" type="rviz" args="-d $(arg rvizconfig)" />
 
 </launch>

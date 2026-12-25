@@ -25,16 +25,16 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  -->
 <package format="3">
-  <name>jimmbot_navigation</name>
+  <name>comb_navigation</name>
   <version>0.1.0</version>
-  <description>mhRobotics jimmBOT navigation bringup</description>
+  <description>Historical navigation assets for Comb Rover V1</description>
 
   <author email="m.halimi@gmail.com">Mergim Halimi</author>
 
   <maintainer email="m.halimi@gmail.com">Mergim Halimi</maintainer>
 
-  <url type="website">www.mergimhalimi.com</url>
-  <url type="repository">https://github.com/mh-Robotics/jimmbot_navigation</url>
+  <url type="website">https://robotics.supersonicbee.com</url>
+  <url type="repository">https://github.com/SupersonicBeeRobotics/comb_navigation</url>
 
   <license>MIT</license>
 

@@ -2,7 +2,7 @@
 <!-- 
 MIT License
 
-@file      jimmbot_explorer.launch
+@file      comb_map_saver.launch
 @author    Mergim Halimi (m.halimi123@gmail.com)
 @copyright Copyright (c) 2021, mhRobotics, Inc., All rights reserved.
 
@@ -23,7 +23,9 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
- --> 
+ -->
 <launch>
-  
+
+  <node name="gmapping_map_saver" pkg="map_server" type="map_saver" args="-f $(find comb_navigation)/maps/map" />
+
 </launch>
