@@ -17,6 +17,6 @@ def generate_launch_description():
                     'use_sim_time': True,
                 }
             ],
-            remappings=[('cmd_vel', '/jimmbot_velocity_controller/cmd_vel')],
+            remappings=[('cmd_vel', '/comb_velocity_controller/cmd_vel')],
         ),
     ])

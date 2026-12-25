@@ -10,7 +10,7 @@ def generate_launch_description():
     use_sim_time = LaunchConfiguration('use_sim_time')
 
     control_config = PathJoinSubstitution(
-        [FindPackageShare('jimmbot_controller'), 'config', 'gz_control.yaml']
+        [FindPackageShare('comb_controllers'), 'config', 'gz_control.yaml']
     )
 
     joint_state_spawner = Node(
@@ -29,10 +29,10 @@ def generate_launch_description():
     velocity_spawner = Node(
         package='controller_manager',
         executable='spawner',
-        name='spawner_jimmbot_velocity_controller',
+        name='spawner_comb_velocity_controller',
         output='screen',
         arguments=[
-            'jimmbot_velocity_controller',
+            'comb_velocity_controller',
             '--controller-manager', '/controller_manager',
             '--param-file', control_config,
         ],

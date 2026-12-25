@@ -1,4 +1,4 @@
-jimmbot_extended_joy:
+comb_extended_joy:
   axis_linear_tilt: 3
   max_angle_tilt: 30
   inverse_movement: 3

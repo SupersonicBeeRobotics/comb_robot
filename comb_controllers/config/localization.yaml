@@ -1,4 +1,4 @@
-jimmbot_ekf_robot_localization:
+comb_ekf_robot_localization:
   frequency: 30
   sensor_timeout: 0.1
   two_d_mode: true
@@ -12,7 +12,7 @@ jimmbot_ekf_robot_localization:
   base_link_frame: base_link
   world_frame: odom
 
-  odom0: /jimmbot_controller/jimmbot_velocity_controller/odom
+  odom0: /comb_controllers/comb_velocity_controller/odom
   odom0_config: [false, false, false,
                  false, false, false,
                  true,  true,  false,
@@ -71,7 +71,7 @@ jimmbot_ekf_robot_localization:
 
   transform_time_offset: 0.1
 
-jimmbot_ekf_robot_localization_map:
+comb_ekf_robot_localization_map:
   frequency: 30
   sensor_timeout: 0.1
   two_d_mode: true

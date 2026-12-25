@@ -6,10 +6,10 @@ from launch_ros.substitutions import FindPackageShare
 
 def generate_launch_description():
     teleop_config = PathJoinSubstitution(
-        [FindPackageShare('jimmbot_controller'), 'config', 'teleop_razer_serval.yaml']
+        [FindPackageShare('comb_controllers'), 'config', 'teleop_razer_serval.yaml']
     )
 
-    cmd_vel_topic = '/jimmbot_velocity_controller/cmd_vel'
+    cmd_vel_topic = '/comb_velocity_controller/cmd_vel'
 
     return LaunchDescription([
         Node(

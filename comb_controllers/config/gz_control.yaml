@@ -7,7 +7,7 @@ controller_manager:
     joint_state_broadcaster:
       type: joint_state_broadcaster/JointStateBroadcaster
 
-    jimmbot_velocity_controller:
+    comb_velocity_controller:
       type: diff_drive_controller/DiffDriveController
 
     kinect_front_position_controller:
@@ -16,7 +16,7 @@ controller_manager:
     kinect_back_position_controller:
       type: position_controllers/JointPositionController
 
-jimmbot_velocity_controller:
+comb_velocity_controller:
   ros__parameters:
     left_wheel_names: [wheel_axis_front_left_to_wheel_front_left, wheel_axis_back_left_to_wheel_back_left]
     right_wheel_names: [wheel_axis_front_right_to_wheel_front_right, wheel_axis_back_right_to_wheel_back_right]

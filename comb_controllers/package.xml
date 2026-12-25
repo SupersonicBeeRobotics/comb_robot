@@ -25,16 +25,16 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  -->
 <package format="3">
-  <name>jimmbot_controller</name>
+  <name>comb_controllers</name>
   <version>0.1.0</version>
-  <description>mhRobotics jimmBOT controller configuration</description>
+  <description>Controller and teleoperation settings for Comb Rover V1</description>
 
   <author email="m.halimi@gmail.com">Mergim Halimi</author>
 
   <maintainer email="m.halimi@gmail.com">Mergim Halimi</maintainer>
 
-  <url type="website">www.mergimhalimi.com</url>
-  <url type="repository">https://github.com/mh-Robotics/jimmbot_controller</url>
+  <url type="website">https://robotics.supersonicbee.com</url>
+  <url type="repository">https://github.com/SupersonicBeeRobotics/comb_controllers</url>
 
   <license>MIT</license>
 
@@ -43,10 +43,10 @@ SOFTWARE.
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
 
-  <exec_depend>jimmbot_description</exec_depend>
+  <exec_depend>comb_description</exec_depend>
   <exec_depend>gz_ros2_control</exec_depend>
   <exec_depend>diff_drive_controller</exec_depend>
-  <exec_depend>joint_state_controller</exec_depend>
+  <exec_depend>joint_state_broadcaster</exec_depend>
   <exec_depend>robot_state_publisher</exec_depend>
   <exec_depend>controller_manager</exec_depend>
   <exec_depend>joy</exec_depend>

@@ -1,11 +1,11 @@
-jimmbot_controller:
+comb_controllers:
   # Publish all joint states
-  jimmbot_joint_publisher:
+  comb_joint_publisher:
     type: joint_state_controller/JointStateController
     publish_rate: 50
 
   # Velocity Controller
-  jimmbot_velocity_controller:
+  comb_velocity_controller:
     type: "diff_drive_controller/DiffDriveController"
     publish_rate: 50
 
