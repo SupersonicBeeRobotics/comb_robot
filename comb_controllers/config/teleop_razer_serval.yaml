@@ -3,8 +3,7 @@ extended_joy_node:
     axis_linear_tilt: 3
     max_angle_tilt: 30.0
     inverse_movement: 3
-    left_light_bulb: 5
-    right_light_bulb: 4
+    lights: 5
     horn: 0
 
 teleop_twist_joy:
