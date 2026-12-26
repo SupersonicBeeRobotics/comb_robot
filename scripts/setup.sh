@@ -55,9 +55,9 @@ PY
     rm -rf "$work/build" "$work/install" "$work/log"
     ;;
   bootstrap)
-    "$repo/scripts/setup.sh" import
-    "$repo/scripts/setup.sh" deps
-    "$repo/scripts/setup.sh" build
+    bash "$repo/scripts/setup.sh" import
+    bash "$repo/scripts/setup.sh" deps
+    bash "$repo/scripts/setup.sh" build
     ;;
   run)
     source "$work/install/setup.bash"
