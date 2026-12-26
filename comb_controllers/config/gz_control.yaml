@@ -1,0 +1,65 @@
+controller_manager:
+  ros__parameters:
+    # Match Gazebo built-in empty world step (0.001 s => 1000 Hz).
+    update_rate: 1000
+    use_sim_time: true
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    comb_velocity_controller:
+      type: diff_drive_controller/DiffDriveController
+
+    kinect_front_position_controller:
+      type: position_controllers/JointPositionController
+
+    kinect_back_position_controller:
+      type: position_controllers/JointPositionController
+
+comb_velocity_controller:
+  ros__parameters:
+    left_wheel_names: [wheel_axis_front_left_to_wheel_front_left, wheel_axis_back_left_to_wheel_back_left]
+    right_wheel_names: [wheel_axis_front_right_to_wheel_front_right, wheel_axis_back_right_to_wheel_back_right]
+
+    wheel_separation: 0.54
+    wheel_radius: 0.08255
+    wheel_separation_multiplier: 1.20
+    left_wheel_radius_multiplier: 1.0
+    right_wheel_radius_multiplier: 1.0
+
+    publish_rate: 50.0
+    base_frame_id: base_link
+    odom_frame_id: odom
+    enable_odom_tf: false
+    use_stamped_vel: true
+    cmd_vel_timeout: 1.0
+    open_loop: false
+
+    pose_covariance_diagonal: [0.001, 0.001, 0.001, 0.001, 0.001, 0.03]
+    twist_covariance_diagonal: [0.001, 0.001, 0.001, 0.001, 0.001, 0.03]
+
+    linear.x:
+      has_velocity_limits: true
+      min_velocity: -1.0
+      max_velocity: 0.8
+      has_acceleration_limits: true
+      min_acceleration: -2.0
+      max_acceleration: 2.0
+      has_jerk_limits: false
+
+    angular.z:
+      has_velocity_limits: true
+      min_velocity: -2.0
+      max_velocity: 3.0
+      has_acceleration_limits: true
+      min_acceleration: -4.0
+      max_acceleration: 4.0
+      has_jerk_limits: false
+
+kinect_front_position_controller:
+  ros__parameters:
+    joint: chassis_to_kinect_front
+
+kinect_back_position_controller:
+  ros__parameters:
+    joint: chassis_to_kinect_back
