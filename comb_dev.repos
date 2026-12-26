@@ -1,5 +1,5 @@
 # Development workspace (used by the devcontainer): robot computer plus simulation.
-# Keep the first three entries identical to comb.repos.
+# Keep the first four entries identical to comb.repos.
 repositories:
   comb_description:
     type: git
@@ -12,6 +12,10 @@ repositories:
   sbrobotics_control:
     type: git
     url: https://github.com/SupersonicBeeRobotics/sbrobotics_control.git
+    version: lyrical
+  sbrobotics_drivers:
+    type: git
+    url: https://github.com/SupersonicBeeRobotics/sbrobotics_drivers.git
     version: lyrical
   comb_simulation:
     type: git

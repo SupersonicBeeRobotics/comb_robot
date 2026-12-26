@@ -14,3 +14,7 @@ repositories:
     type: git
     url: https://github.com/SupersonicBeeRobotics/sbrobotics_control.git
     version: lyrical
+  sbrobotics_drivers:
+    type: git
+    url: https://github.com/SupersonicBeeRobotics/sbrobotics_drivers.git
+    version: lyrical
