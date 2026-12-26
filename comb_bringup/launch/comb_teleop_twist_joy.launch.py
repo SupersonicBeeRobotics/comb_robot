@@ -11,12 +11,17 @@ def generate_launch_description():
         [FindPackageShare('comb_controllers'), 'launch', 'teleop_joy.launch.py']
     )
 
+    teleop_config = PathJoinSubstitution(
+        [FindPackageShare('comb_controllers'), 'config', 'teleop_razer_serval.yaml']
+    )
+
     return LaunchDescription([
         IncludeLaunchDescription(PythonLaunchDescriptionSource(teleop_launch)),
         Node(
             package='sbrobotics_joy',
             executable='extended_joy',
             name='extended_joy_node',
+            parameters=[teleop_config],
             remappings=[
                 ('camera_tilt_front', 'comb_controllers/kinect_front_position_controller/command'),
                 ('camera_tilt_back', 'comb_controllers/kinect_back_position_controller/command'),

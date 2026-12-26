@@ -1,22 +1,31 @@
-comb_extended_joy:
-  axis_linear_tilt: 3
-  max_angle_tilt: 30
-  inverse_movement: 3
-  left_light_bulb: 5
-  right_light_bulb: 4
-  horn: 0
+extended_joy_node:
+  ros__parameters:
+    axis_linear_tilt: 3
+    max_angle_tilt: 30.0
+    inverse_movement: 3
+    left_light_bulb: 5
+    right_light_bulb: 4
+    horn: 0
 
 teleop_twist_joy:
-  axis_linear: 1
-  scale_linear: 1
-  scale_linear_turbo: 2
-  axis_angular: 0
-  scale_angular: 1.5
-  scale_angular_turbo: 2.5
-  enable_button: 4
-  enable_turbo_button: 5
+  ros__parameters:
+    axis_linear:
+      x: 1
+    scale_linear:
+      x: 1.0
+    scale_linear_turbo:
+      x: 2.0
+    axis_angular:
+      yaw: 0
+    scale_angular:
+      yaw: 1.5
+    scale_angular_turbo:
+      yaw: 2.5
+    enable_button: 4
+    enable_turbo_button: 5
 
 joy_node:
-  deadzone: 0.1
-  autorepeat_rate: 50
-  dev: /dev/input/js0
+  ros__parameters:
+    device_id: 0
+    deadzone: 0.1
+    autorepeat_rate: 50.0
