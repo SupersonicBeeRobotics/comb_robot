@@ -316,8 +316,8 @@
                 "run",
                 "ros2",
                 "launch",
-                "comb_controllers",
-                "teleop_joy.launch.py"
+                "comb_bringup",
+                "comb_teleop_twist_joy.launch.py"
             ],
             "problemMatcher": [],
             "presentation": {

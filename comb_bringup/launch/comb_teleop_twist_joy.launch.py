@@ -16,7 +16,11 @@ def generate_launch_description():
     )
 
     return LaunchDescription([
-        IncludeLaunchDescription(PythonLaunchDescriptionSource(teleop_launch)),
+        # extended_joy sits between the joystick and the wheels, to reverse driving on request.
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(teleop_launch),
+            launch_arguments={'cmd_vel_topic': 'joy/cmd_vel'}.items(),
+        ),
         Node(
             package='sbrobotics_joy',
             executable='extended_joy',
@@ -25,7 +29,19 @@ def generate_launch_description():
             remappings=[
                 ('camera_tilt_front', 'comb_controllers/kinect_front_position_controller/command'),
                 ('camera_tilt_back', 'comb_controllers/kinect_back_position_controller/command'),
-                ('extn_data', '/comb_controllers/comb_extn_data_controller/extn_data'),
+                ('cmd_vel_in', 'joy/cmd_vel'),
+                ('cmd_vel', '/comb_velocity_controller/cmd_vel'),
+            ],
+        ),
+        Node(
+            package='sbrobotics_joy',
+            executable='camera_switch',
+            name='camera_switch',
+            remappings=[
+                ('camera_front/image_raw', '/kinect_front/rgb/image_raw'),
+                ('camera_front/camera_info', '/kinect_front/rgb/camera_info'),
+                ('camera_back/image_raw', '/kinect_back/rgb/image_raw'),
+                ('camera_back/camera_info', '/kinect_back/rgb/camera_info'),
             ],
         ),
     ])

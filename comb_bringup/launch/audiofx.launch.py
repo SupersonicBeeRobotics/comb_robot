@@ -30,7 +30,6 @@ def generate_launch_description():
             parameters=[audiofx_config],
             remappings=[
                 ('/audio', '/comb_audiofx/buffer_play'),
-                ('/extn_data', '/comb_controllers/comb_extn_data_controller/extn_data'),
             ],
         ),
     ])

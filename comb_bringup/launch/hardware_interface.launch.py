@@ -18,7 +18,6 @@ def generate_launch_description():
             remappings=[
                 ('command/can_msg', 'esp32/command/can_msg'),
                 ('feedback/can_msg', 'esp32/feedback/can_msg'),
-                ('extn_data', '/comb_controllers/comb_extn_data_controller/extn_data'),
             ],
         ),
     ])

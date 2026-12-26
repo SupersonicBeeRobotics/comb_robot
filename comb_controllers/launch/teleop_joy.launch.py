@@ -1,5 +1,6 @@
 from launch import LaunchDescription
-from launch.substitutions import PathJoinSubstitution
+from launch.actions import DeclareLaunchArgument
+from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
 
@@ -9,9 +10,10 @@ def generate_launch_description():
         [FindPackageShare('comb_controllers'), 'config', 'teleop_razer_serval.yaml']
     )
 
-    cmd_vel_topic = '/comb_velocity_controller/cmd_vel'
-
     return LaunchDescription([
+        DeclareLaunchArgument(
+            'cmd_vel_topic', default_value='/comb_velocity_controller/cmd_vel'
+        ),
         Node(
             package='joy',
             executable='joy_node',
@@ -30,6 +32,6 @@ def generate_launch_description():
                     'use_sim_time': True,
                 },
             ],
-            remappings=[('cmd_vel', cmd_vel_topic)],
+            remappings=[('cmd_vel', LaunchConfiguration('cmd_vel_topic'))],
         ),
     ])
