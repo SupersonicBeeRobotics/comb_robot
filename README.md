@@ -52,6 +52,8 @@ Below is a list of tasks configured for this project:
 
 ## Robot computer
 
+> Note: The automatic setup of the robot PC is planned in [docs/ROBOT_PC_TODO.md](docs/ROBOT_PC_TODO.md).
+
 ```bash
 vcs import --input comb_robot/comb.repos src
 colcon build --base-paths src --packages-up-to comb_robot
