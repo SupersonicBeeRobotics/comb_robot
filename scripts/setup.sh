@@ -79,13 +79,22 @@ PY
   shellcheck)
     shellcheck "$repo"/scripts/*.sh
     ;;
+  can)
+    # Virtual CAN bus for the simulated IO board. Gone after a container or WSL restart.
+    if ! ip link show vcan0 >/dev/null 2>&1 && ! sudo ip link add dev vcan0 type vcan; then
+      echo "Could not create vcan0. Run 'sudo modprobe vcan' in WSL, then try again." >&2
+      exit 1
+    fi
+    sudo ip link set vcan0 up
+    ip -brief link show vcan0
+    ;;
   run)
     # shellcheck source=/dev/null
     source "$work/install/setup.bash"
     exec "$@"
     ;;
   *)
-    echo "Usage: $0 {bootstrap|import|deps|build [package...]|test|clean|clang-format|cppcheck|shellcheck|run <command...>}" >&2
+    echo "Usage: $0 {bootstrap|import|deps|build [package...]|test|clean|clang-format|cppcheck|shellcheck|can|run <command...>}" >&2
     exit 2
     ;;
 esac
