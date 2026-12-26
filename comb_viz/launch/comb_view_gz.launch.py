@@ -45,7 +45,7 @@ def generate_launch_description():
         DeclareLaunchArgument('robot_namespace', default_value='comb_robot'),
         DeclareLaunchArgument('x', default_value='0.0'),
         DeclareLaunchArgument('y', default_value='0.0'),
-        DeclareLaunchArgument('z', default_value='1.0'),
+        DeclareLaunchArgument('z', default_value='0.25'),
         DeclareLaunchArgument('yaw', default_value='0.0'),
         DeclareLaunchArgument(
             'headless',
@@ -67,6 +67,7 @@ def generate_launch_description():
             PythonLaunchDescriptionSource(view_robot_launch),
             launch_arguments={
                 'use_sim_time': 'true',
+                'fixed_frame': 'odom',
                 'start_description': 'false',
             }.items(),
             condition=IfCondition(LaunchConfiguration('start_rviz')),

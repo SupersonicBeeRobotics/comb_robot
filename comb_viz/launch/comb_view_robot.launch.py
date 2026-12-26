@@ -28,6 +28,11 @@ def generate_launch_description():
             description='Start robot_state_publisher from comb_description if true.'
             ' Set to false if robot_state_publisher is running elsewhere (e.g., on real robot).',
         ),
+        DeclareLaunchArgument(
+            'fixed_frame',
+            default_value='base_link',
+            description='RViz fixed frame. Use odom to see the robot drive.',
+        ),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(description_launch),
             launch_arguments={
@@ -40,7 +45,7 @@ def generate_launch_description():
             executable='rviz2',
             name='comb_robot_rviz',
             output='screen',
-            arguments=['-d', rviz_config],
+            arguments=['-d', rviz_config, '-f', LaunchConfiguration('fixed_frame')],
             parameters=[{'use_sim_time': LaunchConfiguration('use_sim_time')}],
         ),
     ])

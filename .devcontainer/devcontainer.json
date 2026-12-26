@@ -21,7 +21,9 @@
     "XDG_RUNTIME_DIR": "/mnt/wslg/runtime-dir",
     "PULSE_SERVER": "${localEnv:PULSE_SERVER}",
     "LD_LIBRARY_PATH": "/usr/lib/wsl/lib",
-    "GALLIUM_DRIVER": "d3d12"
+    "GALLIUM_DRIVER": "d3d12",
+    // RViz needs an X11 window; Qt would pick Wayland under WSLg and RViz would crash.
+    "QT_QPA_PLATFORM": "xcb"
   },
   "remoteUser": "${localEnv:USER:devuser}",
   "postCreateCommand": "bash scripts/setup.sh bootstrap",

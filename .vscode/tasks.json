@@ -179,6 +179,12 @@
                 "comb_simulation",
                 "comb_simple_world.launch.py"
             ],
+            // Gazebo windows are garbled on the WSLg D3D12 driver, so render in software.
+            "options": {
+                "env": {
+                    "GALLIUM_DRIVER": "llvmpipe"
+                }
+            },
             "problemMatcher": [],
             "presentation": {
                 "reveal": "always",
@@ -197,6 +203,12 @@
                 "comb_simulation",
                 "comb_empty_world.launch.py"
             ],
+            // Gazebo windows are garbled on the WSLg D3D12 driver, so render in software.
+            "options": {
+                "env": {
+                    "GALLIUM_DRIVER": "llvmpipe"
+                }
+            },
             "problemMatcher": [],
             "presentation": {
                 "reveal": "always",
@@ -250,6 +262,26 @@
                 "launch",
                 "comb_viz",
                 "comb_view_robot.launch.py"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
+            "label": "Launch: RViz simulation view",
+            "type": "process",
+            "command": "bash",
+            "args": [
+                "${workspaceFolder}/scripts/setup.sh",
+                "run",
+                "ros2",
+                "launch",
+                "comb_viz",
+                "comb_view_robot.launch.py",
+                "use_sim_time:=true",
+                "fixed_frame:=odom"
             ],
             "problemMatcher": [],
             "presentation": {
