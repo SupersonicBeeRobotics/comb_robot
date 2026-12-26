@@ -1,0 +1,41 @@
+repositories:
+  sbrobotics_control:
+    type: git
+    url: https://github.com/SupersonicBeeRobotics/sbrobotics_control.git
+    version: 87d4320ccdb198b05c382a59ecfcb2b77110f57e
+  sbrobotics_firmware:
+    type: git
+    url: https://github.com/SupersonicBeeRobotics/sbrobotics_firmware.git
+    version: 7e6caf1a3cad7b5743522941c5f993aab166787e
+  sbrobotics_interfaces:
+    type: git
+    url: https://github.com/SupersonicBeeRobotics/sbrobotics_interfaces.git
+    version: e183071b2067714cf9e69255b92ac93cf14f0729
+  comb_legacy_bridge:
+    type: git
+    url: https://github.com/SupersonicBeeRobotics/comb_legacy_bridge.git
+    version: 72aaffeb610147877e10dd356bd86c4b0da786ac
+  comb_cad:
+    type: git
+    url: https://github.com/SupersonicBeeRobotics/comb_cad.git
+    version: dfe75477d7c280296f4222158d245b0a239f7879
+  comb_controllers:
+    type: git
+    url: https://github.com/SupersonicBeeRobotics/comb_controllers.git
+    version: 1e7de4f907300cfb90fa8569c1ecb8543fa1f8ff
+  comb_description:
+    type: git
+    url: https://github.com/SupersonicBeeRobotics/comb_description.git
+    version: 9f91e961332e8abc347ab103e545e499f65e8db9
+  comb_navigation:
+    type: git
+    url: https://github.com/SupersonicBeeRobotics/comb_navigation.git
+    version: 46e8aa1a3b6994c1a336ba66cf25c9c6341cb187
+  comb_viz:
+    type: git
+    url: https://github.com/SupersonicBeeRobotics/comb_viz.git
+    version: e90b119e9502cdf659ec9135ee38c121736a5bd2
+  comb_simulation:
+    type: git
+    url: https://github.com/SupersonicBeeRobotics/comb_simulation.git
+    version: 0730719007e7cd61d28a7932b486e64db63d4de8

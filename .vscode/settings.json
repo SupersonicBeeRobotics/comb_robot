@@ -11,21 +11,18 @@
     "build/**": true,
     "install/**": true,
     "log/**": true,
-    "src/jimmbot_robot/.meta_workspaces/**": true,
     "**/.git/**": true,
     "**/.cache/**": true
   },
   "files.exclude": {
     "build": true,
     "install": true,
-    "log": true,
-    "src/jimmbot_robot/.meta_workspaces": true
+    "log": true
   },
   "search.exclude": {
     "build/**": true,
     "install/**": true,
-    "log/**": true,
-    "src/jimmbot_robot/.meta_workspaces/**": true
+    "log/**": true
   },
   "search.followSymlinks": false,
   "C_Cpp.workspaceParsingPriority": "low",
