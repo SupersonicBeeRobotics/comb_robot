@@ -7,7 +7,7 @@ from launch_ros.substitutions import FindPackageShare
 
 def generate_launch_description():
     hardware_interface_launch = PathJoinSubstitution(
-        [FindPackageShare('comb_robot'), 'launch', 'hardware_interface.launch.py']
+        [FindPackageShare('comb_bringup'), 'launch', 'hardware_interface.launch.py']
     )
     controller_launch = PathJoinSubstitution(
         [FindPackageShare('comb_controllers'), 'launch', 'controller.launch.py']

@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>comb_robot</name>
+  <version>0.1.0</version>
+  <description>Metapackage: everything needed to run the Comb Rover on its own hardware</description>
+
+  <maintainer email="m.halimi@gmail.com">Mergim Halimi</maintainer>
+  <license>MIT</license>
+
+  <url type="website">https://robotics.supersonicbee.com</url>
+  <url type="repository">https://github.com/SupersonicBeeRobotics/comb_robot</url>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <exec_depend>comb_bringup</exec_depend>
+  <exec_depend>comb_controllers</exec_depend>
+  <exec_depend>comb_description</exec_depend>
+  <exec_depend>comb_navigation</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

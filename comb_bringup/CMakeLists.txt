@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.8)
-project(comb_robot)
+project(comb_bringup)
 
 find_package(ament_cmake REQUIRED)
 install(DIRECTORY config launch legacy_host media udev DESTINATION share/${PROJECT_NAME})

@@ -7,16 +7,16 @@ from launch_ros.substitutions import FindPackageShare
 
 def generate_launch_description():
     hw_bridge_launch = PathJoinSubstitution(
-        [FindPackageShare('comb_robot'), 'launch', 'comb_hw_bridge.launch.py']
+        [FindPackageShare('comb_bringup'), 'launch', 'comb_hw_bridge.launch.py']
     )
     sensors_launch = PathJoinSubstitution(
-        [FindPackageShare('comb_robot'), 'launch', 'comb_sensors.launch.py']
+        [FindPackageShare('comb_bringup'), 'launch', 'comb_sensors.launch.py']
     )
     base_launch = PathJoinSubstitution(
-        [FindPackageShare('comb_robot'), 'launch', 'base.launch.py']
+        [FindPackageShare('comb_bringup'), 'launch', 'base.launch.py']
     )
     audiofx_launch = PathJoinSubstitution(
-        [FindPackageShare('comb_robot'), 'launch', 'audiofx.launch.py']
+        [FindPackageShare('comb_bringup'), 'launch', 'audiofx.launch.py']
     )
 
     return LaunchDescription([

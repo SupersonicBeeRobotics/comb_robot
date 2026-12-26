@@ -6,7 +6,7 @@ from launch_ros.substitutions import FindPackageShare
 
 def generate_launch_description():
     audiofx_config = PathJoinSubstitution(
-        [FindPackageShare('comb_robot'), 'config', 'audiofx.yaml']
+        [FindPackageShare('comb_bringup'), 'config', 'audiofx.yaml']
     )
 
     return LaunchDescription([
