@@ -14,7 +14,11 @@ code comb_robot
 
 Then reopen the folder in the container. On the first start it clones the other repositories next to `comb_robot`, installs the dependencies and builds everything.
 
-> Note: Sources stay on the host in `comb_ws/`. Build data lives in the container under `/workspaces` and is rebuilt after a container rebuild.
+> Note: The full workspace is available under `~/comb_ws` in the container. Sources stay on the host next to `comb_robot`, and build data is persisted on the host in `~/.cache/sbrobotics/comb_ws` across container rebuilds.
+
+## Dev container
+
+The container runs as your host user and mounts `~/.ssh`, `~/.claude`, `~/.codex`, `~/.copilot` and `~/.vscode-server` from the host. It has access to `/dev` for the IO board, joystick and cameras, and uses WSLg for Gazebo and RViz windows.
 
 ## Packages
 
@@ -33,13 +37,14 @@ Then reopen the folder in the container. On the first start it clones the other 
 
 Below is a list of tasks configured for this project:
 
-- **Bootstrap workspace**: Clones missing repositories, installs dependencies and builds
-- **Build**: Builds the workspace (Ctrl+Shift+B)
-- **Build package**: Builds one selected package and its dependencies
-- **Test**: Runs the tests
-- **Clean build**: Removes build, install and log
-- **Launch: simulation**: Starts Gazebo with the robot (simple or empty world)
-- **Launch: robot hardware**: Starts the real robot
+- **Workspace: Bootstrap**: Clones missing repositories, installs dependencies and builds
+- **Workspace: Build**: Builds the workspace (Ctrl+Shift+B)
+- **Workspace: Build package**: Builds one selected package and its dependencies
+- **Workspace: Test**: Runs the tests
+- **Workspace: Clean build**: Removes build, install and log
+- **Static Analysis**: Runs clang-format, cppcheck and shellcheck
+- **Launch: Simulation**: Starts Gazebo with the robot (simple or empty world)
+- **Launch: Robot hardware**: Starts the real robot
 - **Launch: RViz**: Opens the model or robot view
 - **Teleop**: Keyboard or joystick control
 

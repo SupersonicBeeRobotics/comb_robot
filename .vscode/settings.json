@@ -1,36 +1,36 @@
 {
-  "python.analysis.extraPaths": [
-    "/opt/ros/lyrical/lib/python3.14/site-packages"
-  ],
-  "python.autoComplete.extraPaths": [
-    "/opt/ros/lyrical/lib/python3.14/site-packages"
-  ],
-  "ROS2.distro": "lyrical",
-  "github.copilot.chat.codeGeneration.useInstructionFiles": true,
-  "files.watcherExclude": {
-    "build/**": true,
-    "install/**": true,
-    "log/**": true,
-    "**/.git/**": true,
-    "**/.cache/**": true
-  },
-  "files.exclude": {
-    "build": true,
-    "install": true,
-    "log": true
-  },
-  "search.exclude": {
-    "build/**": true,
-    "install/**": true,
-    "log/**": true
-  },
-  "search.followSymlinks": false,
-  "C_Cpp.workspaceParsingPriority": "low",
-  "C_Cpp.intelliSenseCacheSize": 256,
-  "cmake.ignoreCMakeListsMissing": true,
-  "chat.tools.terminal.autoApprove": {
-    "true": true,
-    "continue": true,
-    "colcon": true
-  }
+    "C_Cpp.intelliSenseEngine": "default",
+    "C_Cpp.inlayHints.parameterNames.enabled": true,
+    "C_Cpp.default.compileCommands": "${env:BUILD_ROOT}/build/compile_commands.json",
+    "clang-format.fallbackStyle": "none",
+    "editor.formatOnSave": true,
+    "files.associations": {
+        ".clang-format": "plaintext",
+        "*.launch": "xml",
+        "*.xacro": "xml",
+        "*.repos": "yaml"
+    },
+    "[plaintext]": {
+        "editor.formatOnSave": false
+    },
+    "[yaml]": {
+        "editor.formatOnSave": false
+    },
+    "[xml]": {
+        "editor.formatOnSave": false
+    },
+    "editor.rulers": [
+        80,
+        120
+    ],
+    "files.insertFinalNewline": true,
+    "python.analysis.extraPaths": [
+        "/opt/ros/lyrical/lib/python3.14/site-packages"
+    ],
+    "ROS2.distro": "lyrical",
+    "files.watcherExclude": {
+        "**/.git/**": true,
+        "**/.cache/**": true
+    },
+    "cmake.ignoreCMakeListsMissing": true
 }
