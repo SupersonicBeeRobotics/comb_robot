@@ -1,36 +1,53 @@
-# Comb Rover V1
+# Comb Rover
 
-Robot bringup package and integration workspace for SupersonicBee Robotics. The V1 description, controller settings, navigation assets and RViz views live in sibling repositories during the initial migration.
+Robot-specific ROS 2 packages of the Comb Rover V1 (SupersonicBee Robotics), and its development
+workspace. ROS 2 **Lyrical**; the `lyrical` branch is the default.
 
-Shared packages use the sbrobotics_ prefix. The comb_ packages describe and configure this robot. Future robots use their own name prefix and consume the same SB Robotics packages.
+| Package | Role | In the `comb_robot` install |
+|---|---|---|
+| `comb_robot` | Metapackage for the robot computer | — |
+| `comb_bringup` | Physical bringup, hardware parameters, udev rules | yes |
+| `comb_controllers` | Controller parameters and teleoperation | yes |
+| `comb_navigation` | Navigation parameters and maps (ROS 1 assets, awaiting a Nav2 port) | yes |
+| `comb_viz` | RViz views for an operator machine | no |
 
-## Start from comb_robot
+## Repositories
+
+| Repository | Content | Robot computer | Development |
+|---|---|---|---|
+| [comb_robot](https://github.com/SupersonicBeeRobotics/comb_robot) | this repository | ✓ | ✓ |
+| [comb_description](https://github.com/SupersonicBeeRobotics/comb_description) | URDF, meshes; separate so variants can reuse everything else | ✓ | ✓ |
+| [sbrobotics_interfaces](https://github.com/SupersonicBeeRobotics/sbrobotics_interfaces), [sbrobotics_control](https://github.com/SupersonicBeeRobotics/sbrobotics_control) | shared SB Robotics packages | ✓ | ✓ |
+| [comb_simulation](https://github.com/SupersonicBeeRobotics/comb_simulation) | Gazebo; never installed on the robot | | ✓ |
+
+`comb.repos` lists the robot computer set, `comb_dev.repos` the development set.
+Shared code uses the `sbrobotics_` prefix; each robot uses its own name prefix.
+
+## Develop
 
 ```bash
-mkdir -p comb_ws/src
-cd comb_ws/src
+mkdir -p comb_ws && cd comb_ws
 git clone https://github.com/SupersonicBeeRobotics/comb_robot.git
-cd comb_robot
+code comb_robot
 ```
 
-Open `comb_robot` in VS Code and select **Dev Containers: Reopen in Container**. From the terminal in `comb_robot`, import the pinned dependencies into its parent directory once per fresh workspace:
+Select **Dev Containers: Reopen in Container**. On first start the container imports the other
+repositories next to `comb_robot`, installs their dependencies and builds them
+(`scripts/setup.sh bootstrap`). Then use the VS Code tasks (**Terminal → Run Task**):
+Build (Ctrl+Shift+B), Build package, Test, Launch simulation, Launch RViz, Teleop, Clean.
+
+Build products live in the container under `/workspaces/{build,install,log}`; new terminals source
+the workspace automatically. The container is set up for Windows 11 with WSL2 (WSLg display and
+GPU); see the comment in `.devcontainer/devcontainer.json` for a Linux desktop.
+
+Without the container, on a native Lyrical install: `COMB_BUILD_ROOT=~/comb_ws bash scripts/setup.sh bootstrap`.
+
+## Robot computer
 
 ```bash
-vcs import .. < comb.repos
+vcs import --input comb_robot/comb.repos src
+colcon build --base-paths src --packages-up-to comb_robot
 ```
 
-For a workspace that already contains the pinned siblings, proceed directly to the build:
-
-```bash
-bash scripts/setup.sh deps
-bash scripts/setup.sh build
-bash scripts/setup.sh test
-source /workspaces/install/setup.bash
-ros2 pkg executables sbrobotics_control
-```
-
-The image includes the ROS 2 Kilted compiler and build tools, standard controllers, Gazebo integration and RViz2. The deps step resolves build, build-tool and test dependencies. Legacy ROS 1 runtime dependencies remain documented in the corresponding package manifests. The default development container supports headless builds. Host CAN configuration, physical device access and desktop display forwarding are separate from the build.
-
-For a native Kilted installation set COMB_BUILD_ROOT to a writable build workspace outside the source tree. The script discovers sibling packages relative to itself. Install the runtime tools listed in the Dockerfile before running the installed-description check.
-
-For a release build, check out the selected integration tag or commit before importing `comb.repos`. The manifest pins the eight other ROS packages and the firmware and CAD repositories. The firmware uses its own embedded toolchain.
+The physical launch still depends on ROS 1 packages listed in `scripts/setup.sh` (`skip_keys`)
+until they are ported. History of the migration: [docs/COMB_MIGRATION.md](docs/COMB_MIGRATION.md).

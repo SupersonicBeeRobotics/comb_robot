@@ -2,13 +2,17 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Install build dependencies",
+      "label": "Bootstrap workspace (import, deps, build)",
       "type": "process",
       "command": "bash",
       "args": [
         "${workspaceFolder}/scripts/setup.sh",
-        "deps"
-      ]
+        "bootstrap"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "shared"
+      }
     },
     {
       "label": "Build",
@@ -17,7 +21,33 @@
       "args": [
         "${workspaceFolder}/scripts/setup.sh",
         "build"
-      ]
+      ],
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "presentation": {
+        "panel": "shared"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "Build package",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "${workspaceFolder}/scripts/setup.sh",
+        "build",
+        "${input:package}"
+      ],
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "presentation": {
+        "panel": "shared"
+      }
     },
     {
       "label": "Test",
@@ -26,7 +56,181 @@
       "args": [
         "${workspaceFolder}/scripts/setup.sh",
         "test"
-      ]
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "shared"
+      },
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "Install dependencies",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "${workspaceFolder}/scripts/setup.sh",
+        "deps"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Import missing repositories",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "${workspaceFolder}/scripts/setup.sh",
+        "import"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Clean build",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "${workspaceFolder}/scripts/setup.sh",
+        "clean"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Launch: simulation (simple world)",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "${workspaceFolder}/scripts/setup.sh",
+        "run",
+        "ros2",
+        "launch",
+        "comb_simulation",
+        "comb_simple_world.launch.py"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Launch: simulation (empty world)",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "${workspaceFolder}/scripts/setup.sh",
+        "run",
+        "ros2",
+        "launch",
+        "comb_simulation",
+        "comb_empty_world.launch.py"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Launch: robot hardware",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "${workspaceFolder}/scripts/setup.sh",
+        "run",
+        "ros2",
+        "launch",
+        "comb_bringup",
+        "comb_robot.launch.py"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Launch: RViz model view",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "${workspaceFolder}/scripts/setup.sh",
+        "run",
+        "ros2",
+        "launch",
+        "comb_viz",
+        "comb_view_model.launch.py"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Launch: RViz robot view",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "${workspaceFolder}/scripts/setup.sh",
+        "run",
+        "ros2",
+        "launch",
+        "comb_viz",
+        "comb_view_robot.launch.py"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Teleop: keyboard",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "${workspaceFolder}/scripts/setup.sh",
+        "run",
+        "ros2",
+        "launch",
+        "comb_controllers",
+        "teleop_keyboard.launch.py"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Teleop: joystick",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "${workspaceFolder}/scripts/setup.sh",
+        "run",
+        "ros2",
+        "launch",
+        "comb_controllers",
+        "teleop_joy.launch.py"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated"
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "package",
+      "type": "promptString",
+      "description": "Package to build (with its dependencies)",
+      "default": "comb_bringup"
     }
   ]
 }

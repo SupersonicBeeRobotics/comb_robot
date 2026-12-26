@@ -6,7 +6,7 @@
         "limitSymbolsToIncludedHeaders": true
       },
       "includePath": [
-        "/opt/ros/kilted/include/**",
+        "/opt/ros/lyrical/include/**",
         "/workspaces/src/**/include/**",
         "/workspaces/install/**/include/**",
         "/usr/include/**"
