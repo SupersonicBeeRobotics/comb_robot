@@ -41,6 +41,7 @@ SOFTWARE.
   <buildtool_depend>ament_cmake</buildtool_depend>
 
   <exec_depend>sbrobotics_control</exec_depend>
+  <exec_depend>sbrobotics_joy</exec_depend>
   <exec_depend>sbrobotics_kinect</exec_depend>
   <exec_depend>comb_controllers</exec_depend>
   <exec_depend>launch</exec_depend>

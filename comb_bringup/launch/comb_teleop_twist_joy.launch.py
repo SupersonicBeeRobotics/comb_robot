@@ -14,7 +14,7 @@ def generate_launch_description():
     return LaunchDescription([
         IncludeLaunchDescription(PythonLaunchDescriptionSource(teleop_launch)),
         Node(
-            package='sbrobotics_control',
+            package='sbrobotics_joy',
             executable='extended_joy',
             name='extended_joy_node',
             remappings=[
