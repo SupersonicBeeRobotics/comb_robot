@@ -1,5 +1,7 @@
 # Comb migration
 
+> Final record of the December 2026 migration to the current repository layout. Kept for reference and no longer updated.
+
 ## Executive summary
 
 Comb Rover V1 retains ROS 2 Kilted and the existing port. Eight default branches named kilted actually contain ROS 1 catkin packages. Their feature/ugrade-to-ros2 tips descend from the checked-out commits and contain the ROS 2 work. The eight package repositories start local main branches from those tips. The integration checkout comb_robot adds a ninth ament package that owns the original physical bringup, parameters, host rules and media. Its source was jimmbot_hardware at 6e2ca27. The transferred assets carry their original license in LICENSE.bringup. The original commits and remote-tracking branches provide the recovery points.
