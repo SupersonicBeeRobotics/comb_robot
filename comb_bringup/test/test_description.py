@@ -12,11 +12,9 @@ def share(package):
 
 
 def test_installed_description():
-    config = share("comb_controllers") / "config" / "gz_control.yaml"
+    config = share("comb_controllers") / "config" / "controllers.yaml"
     xacro = share("comb_description") / "urdf" / "comb.xacro"
-    urdf = ET.fromstring(subprocess.check_output(
-        ["xacro", str(xacro), f"gz_control_params_file:={config}"]
-    ))
+    urdf = ET.fromstring(subprocess.check_output(["xacro", str(xacro)]))
     params = yaml.safe_load(config.read_text())["comb_velocity_controller"]["ros__parameters"]
     left, right = params["left_wheel_names"], params["right_wheel_names"]
     assert len(left) == len(right) == 2 and len(set(left + right)) == 4
@@ -29,4 +27,6 @@ def test_installed_description():
         uri = mesh.attrib["filename"]
         package, path = uri.removeprefix("package://").split("/", 1)
         assert (share(package) / path).is_file(), uri
-    assert urdf.findtext(".//plugin/parameters") == str(config)
+    # Simulator parts belong to comb_simulation, not to the robot.
+    assert urdf.find("gazebo") is None
+    assert urdf.findtext("ros2_control/hardware/plugin") == "mock_components/GenericSystem"

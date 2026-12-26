@@ -23,15 +23,17 @@ The container runs as your host user and mounts `~/.ssh`, `~/.claude`, `~/.codex
 ## Packages
 
 - **comb_robot**: Metapackage, everything the robot computer needs
-- **comb_bringup**: Launch files, parameters and udev rules for the real robot
+- **comb_bringup**: Launch file, parameters and udev rules for the real robot
 - **comb_controllers**: Controller configuration and teleop
-- **comb_navigation**: Navigation configuration and maps
+- **comb_navigation**: Maps, and Nav2 configuration once it exists
 - **comb_viz**: RViz configurations (not installed on the robot)
+
+The [legacy](legacy/README.md) folder keeps the original ROS 1 files. It is not built.
 
 ## Repositories
 
 - **comb.repos**: Repositories for the robot computer
-- **comb_dev.repos**: Same plus `comb_simulation`, used by the dev container
+- **comb_dev.repos**: Same plus `comb_simulation` and `sbrobotics_simulation`, used by the dev container
 
 ## VS Code tasks
 
@@ -44,9 +46,9 @@ Below is a list of tasks configured for this project:
 - **Workspace: Clean build**: Removes build, install and log
 - **Static Analysis**: Runs clang-format, cppcheck and shellcheck
 - **Launch: Simulation**: Starts Gazebo with the robot (simple or empty world)
-- **Launch: Robot hardware**: Starts the real robot
+- **Launch: Robot hardware**: Starts the robot software. The motors do not move until the CAN driver exists
 - **Launch: RViz**: Opens the model or robot view
-- **Teleop**: Keyboard or joystick control
+- **Teleop**: Keyboard or joystick control, for the simulation or the robot
 
 ## Robot computer
 

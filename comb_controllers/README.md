@@ -1,3 +1,11 @@
-# Comb Rover V1 controllers
+# comb_controllers
 
-The simulation uses config/gz_control.yaml and launch/controller.launch.py. Wheel joints, wheel radius, effective separation and joystick mappings are V1 parameters. The other controller YAML includes legacy ROS 1 settings.
+Controller settings and teleop, shared by the robot and the simulation.
+
+## Launch files
+
+- **controllers.launch.py**: Starts the controllers. Used by `comb_bringup` and `comb_simulation`
+- **teleop_keyboard.launch.py**: Keyboard control
+- **teleop_joy.launch.py**: Joystick control with horn, lights, camera tilt and inverse driving
+
+> Note: Add `use_sim_time:=true` to the teleop launch files when driving in simulation.

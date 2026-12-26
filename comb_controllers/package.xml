@@ -27,7 +27,7 @@ SOFTWARE.
 <package format="3">
   <name>comb_controllers</name>
   <version>0.1.0</version>
-  <description>Controller and teleoperation settings for Comb Rover V1</description>
+  <description>Controller settings and teleoperation for Comb Rover, shared by the robot and the simulation</description>
 
   <author email="m.halimi@gmail.com">Mergim Halimi</author>
 
@@ -43,15 +43,14 @@ SOFTWARE.
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
 
-  <exec_depend>comb_description</exec_depend>
-  <exec_depend>gz_ros2_control</exec_depend>
   <exec_depend>diff_drive_controller</exec_depend>
   <exec_depend>joint_state_broadcaster</exec_depend>
-  <exec_depend>robot_state_publisher</exec_depend>
   <exec_depend>controller_manager</exec_depend>
   <exec_depend>joy</exec_depend>
   <exec_depend>teleop_twist_joy</exec_depend>
   <exec_depend>teleop_twist_keyboard</exec_depend>
+  <exec_depend>sbrobotics_joy</exec_depend>
+  <exec_depend>xterm</exec_depend>
 
   <export>
     <build_type>ament_cmake</build_type>

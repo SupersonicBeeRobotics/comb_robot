@@ -27,7 +27,7 @@ SOFTWARE.
 <package format="3">
   <name>comb_navigation</name>
   <version>0.1.0</version>
-  <description>Historical navigation assets for Comb Rover V1</description>
+  <description>Comb Rover maps, and its Nav2 parameters once they exist</description>
 
   <author email="m.halimi@gmail.com">Mergim Halimi</author>
 
@@ -40,11 +40,6 @@ SOFTWARE.
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 
-  <exec_depend>launch</exec_depend>
-  <exec_depend>launch_ros</exec_depend>
-  <exec_depend>amcl</exec_depend>
-  <exec_depend>gmapping</exec_depend>
-  <exec_depend>dwa_local_planner</exec_depend>
 
   <export>
     <build_type>ament_cmake</build_type>

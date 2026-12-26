@@ -177,7 +177,7 @@
                 "ros2",
                 "launch",
                 "comb_simulation",
-                "comb_simple_world.launch.py"
+                "sim.launch.py"
             ],
             // Gazebo windows are garbled on the WSLg D3D12 driver, so render in software.
             "options": {
@@ -201,7 +201,8 @@
                 "ros2",
                 "launch",
                 "comb_simulation",
-                "comb_empty_world.launch.py"
+                "sim.launch.py",
+                "world:=empty"
             ],
             // Gazebo windows are garbled on the WSLg D3D12 driver, so render in software.
             "options": {
@@ -225,7 +226,7 @@
                 "ros2",
                 "launch",
                 "comb_bringup",
-                "comb_robot.launch.py"
+                "bringup.launch.py"
             ],
             "problemMatcher": [],
             "presentation": {
@@ -243,7 +244,7 @@
                 "ros2",
                 "launch",
                 "comb_viz",
-                "comb_view_model.launch.py"
+                "view_model.launch.py"
             ],
             "problemMatcher": [],
             "presentation": {
@@ -261,7 +262,7 @@
                 "ros2",
                 "launch",
                 "comb_viz",
-                "comb_view_robot.launch.py"
+                "view_robot.launch.py"
             ],
             "problemMatcher": [],
             "presentation": {
@@ -279,7 +280,7 @@
                 "ros2",
                 "launch",
                 "comb_viz",
-                "comb_view_robot.launch.py",
+                "view_robot.launch.py",
                 "use_sim_time:=true",
                 "fixed_frame:=odom"
             ],
@@ -290,7 +291,26 @@
             }
         },
         {
-            "label": "Teleop: Keyboard",
+            "label": "Teleop: Keyboard (simulation)",
+            "type": "process",
+            "command": "bash",
+            "args": [
+                "${workspaceFolder}/scripts/setup.sh",
+                "run",
+                "ros2",
+                "launch",
+                "comb_controllers",
+                "teleop_keyboard.launch.py",
+                "use_sim_time:=true"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
+            "label": "Teleop: Keyboard (robot)",
             "type": "process",
             "command": "bash",
             "args": [
@@ -308,7 +328,7 @@
             }
         },
         {
-            "label": "Teleop: Joystick",
+            "label": "Teleop: Joystick (simulation)",
             "type": "process",
             "command": "bash",
             "args": [
@@ -316,8 +336,27 @@
                 "run",
                 "ros2",
                 "launch",
-                "comb_bringup",
-                "comb_teleop_twist_joy.launch.py"
+                "comb_controllers",
+                "teleop_joy.launch.py",
+                "use_sim_time:=true"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
+            "label": "Teleop: Joystick (robot)",
+            "type": "process",
+            "command": "bash",
+            "args": [
+                "${workspaceFolder}/scripts/setup.sh",
+                "run",
+                "ros2",
+                "launch",
+                "comb_controllers",
+                "teleop_joy.launch.py"
             ],
             "problemMatcher": [],
             "presentation": {

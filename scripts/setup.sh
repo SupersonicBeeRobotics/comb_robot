@@ -15,9 +15,6 @@ work=${BUILD_ROOT:-$HOME/comb_ws}
 # Top-level packages of the development workspace: robot, simulation and visualization.
 targets=(comb_robot comb_simulation comb_viz)
 
-# ROS 1 dependencies still declared by packages that are not ported yet.
-skip_keys=(openni_launch razor_imu_9dof rosserial_python ydlidar_ros amcl dwa_local_planner gmapping)
-
 colcon_paths() { colcon list --base-paths "$src" --packages-up-to "${targets[@]}" --paths-only; }
 
 mkdir -p "$work"
@@ -40,8 +37,7 @@ PY
     rosdep update --rosdistro "$distro"
     sudo apt-get update
     mapfile -t paths < <(colcon_paths)
-    rosdep install --from-paths "${paths[@]}" --ignore-src --rosdistro "$distro" -y \
-      --skip-keys "${skip_keys[*]}"
+    rosdep install --from-paths "${paths[@]}" --ignore-src --rosdistro "$distro" -y
     ;;
   build)
     colcon build --base-paths "$src" --symlink-install --packages-up-to "${@:-${targets[@]}}" \

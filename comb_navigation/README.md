@@ -1,3 +1,3 @@
-# Comb Rover V1 navigation
+# comb_navigation
 
-The ament package installs the original map, costmaps and ROS 1 launch files for reference. They require the historical move_base, AMCL, gmapping and RTAB-Map stack. Nav2 integration is deferred.
+Map of the original Comb Rover. Nav2 parameters will be added here; the ROS 1 navigation setup is in `legacy/navigation`.

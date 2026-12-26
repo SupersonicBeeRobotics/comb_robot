@@ -1,55 +1,26 @@
+"""Spawn the Comb controllers into a running controller manager (hardware or simulation)."""
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, RegisterEventHandler
-from launch.event_handlers import OnProcessExit
-from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
+from launch.actions import DeclareLaunchArgument, OpaqueFunction
+from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
 
 
+def _spawner(context):
+    controllers = FindPackageShare('comb_controllers').perform(context) + '/config/controllers.yaml'
+    overrides = LaunchConfiguration('overrides').perform(context)
+    return [Node(
+        package='controller_manager',
+        executable='spawner',
+        output='screen',
+        arguments=['joint_state_broadcaster', 'comb_velocity_controller', '-p', controllers,
+                   *(['-p', overrides] if overrides else [])],
+    )]
+
+
 def generate_launch_description():
-    use_sim_time = LaunchConfiguration('use_sim_time')
-
-    control_config = PathJoinSubstitution(
-        [FindPackageShare('comb_controllers'), 'config', 'gz_control.yaml']
-    )
-
-    joint_state_spawner = Node(
-        package='controller_manager',
-        executable='spawner',
-        name='spawner_joint_state_broadcaster',
-        output='screen',
-        arguments=[
-            'joint_state_broadcaster',
-            '--controller-manager', '/controller_manager',
-            '--param-file', control_config,
-        ],
-        parameters=[{'use_sim_time': use_sim_time}],
-    )
-
-    velocity_spawner = Node(
-        package='controller_manager',
-        executable='spawner',
-        name='spawner_comb_velocity_controller',
-        output='screen',
-        arguments=[
-            'comb_velocity_controller',
-            '--controller-manager', '/controller_manager',
-            '--param-file', control_config,
-        ],
-        parameters=[{'use_sim_time': use_sim_time}],
-    )
-
     return LaunchDescription([
-        DeclareLaunchArgument(
-            'use_sim_time',
-            default_value='true',
-            description='Use simulation clock.',
-        ),
-        joint_state_spawner,
-        RegisterEventHandler(
-            OnProcessExit(
-                target_action=joint_state_spawner,
-                on_exit=[velocity_spawner],
-            )
-        ),
+        DeclareLaunchArgument('overrides', default_value='',
+                              description='Extra controller parameter file, loaded last'),
+        OpaqueFunction(function=_spawner),
     ])

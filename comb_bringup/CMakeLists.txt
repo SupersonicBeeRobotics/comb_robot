@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.8)
 project(comb_bringup)
 
 find_package(ament_cmake REQUIRED)
-install(DIRECTORY config launch legacy_host media udev DESTINATION share/${PROJECT_NAME})
+install(DIRECTORY config launch udev DESTINATION share/${PROJECT_NAME})
 install(FILES LICENSE.bringup DESTINATION share/${PROJECT_NAME})
 if(BUILD_TESTING)
   find_package(ament_cmake_pytest REQUIRED)

@@ -27,7 +27,7 @@ SOFTWARE.
 <package format="3">
   <name>comb_bringup</name>
   <version>0.1.0</version>
-  <description>Comb Rover hardware bringup and runtime configuration</description>
+  <description>Comb Rover bringup on the robot computer</description>
 
   <author email="m.halimi@gmail.com">Mergim Halimi</author>
 
@@ -41,23 +41,12 @@ SOFTWARE.
   <buildtool_depend>ament_cmake</buildtool_depend>
 
   <exec_depend>sbrobotics_control</exec_depend>
-  <exec_depend>sbrobotics_joy</exec_depend>
   <exec_depend>sbrobotics_kinect</exec_depend>
   <exec_depend>comb_controllers</exec_depend>
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
-  <exec_depend>audio_play</exec_depend>
-  <exec_depend>sound_play</exec_depend>
   <exec_depend>comb_description</exec_depend>
-  <exec_depend>diff_drive_controller</exec_depend>
-  <exec_depend>joint_state_broadcaster</exec_depend>
-  <exec_depend>robot_state_publisher</exec_depend>
   <exec_depend>controller_manager</exec_depend>
-  <exec_depend>openni_launch</exec_depend>
-  <exec_depend>razor_imu_9dof</exec_depend>
-  <exec_depend>rosserial_python</exec_depend>
-  <exec_depend>tf2_ros</exec_depend>
-  <exec_depend>ydlidar_ros</exec_depend>
 
   <test_depend>ament_cmake_pytest</test_depend>
   <test_depend>ament_index_python</test_depend>
