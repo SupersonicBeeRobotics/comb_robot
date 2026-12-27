@@ -28,12 +28,12 @@ The container runs as your host user and mounts `~/.ssh`, `~/.claude`, `~/.codex
 - **comb_navigation**: Maps, localization and navigation
 - **comb_viz**: RViz configurations (not installed on the robot)
 
-Sensors that still need a driver are listed in [docs/SENSORS_TODO.md](docs/SENSORS_TODO.md).
+How the parts work together is drawn in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Sensors that still need a driver are listed in [docs/SENSORS_TODO.md](docs/SENSORS_TODO.md).
 
 ## Repositories
 
 - **comb.repos**: Repositories for the robot computer
-- **comb_dev.repos**: Same plus `comb_simulation` and `sbrobotics_simulation`, used by the dev container
+- **comb_dev.repos**: Same plus `comb_simulation`, `sbrobotics_simulation` and `sbrobotics_io_board`, used by the dev container
 
 ## Drive and navigate in simulation
 
@@ -45,6 +45,13 @@ Start each task with **Terminal > Run Task**. Every task opens its own terminal,
 2. **Teleop: Joystick (simulation)** or **Teleop: Keyboard (simulation)**
 
 The joystick drives at 2 m/s, at 0.5 m/s while button 4 is held and at 4 m/s while button 5 is held. See [comb_controllers](comb_controllers/README.md).
+
+### Drive over CAN
+
+1. **CAN: Create vcan0**, once after every container start
+2. **Launch: Simulation over CAN (room world)**
+
+The commands then take the same way as on the robot: through CAN and the simulated IO board. Teleop and navigation work as before. The horn and the lights appear as text in the simulation terminal. To see the messages, run `candump vcan0`.
 
 ### Drive to a goal
 
@@ -98,7 +105,9 @@ Below is a list of tasks configured for this project:
 - **Workspace: Clean build**: Removes build, install and log
 - **Static Analysis**: Runs clang-format, cppcheck and shellcheck
 - **Launch: Simulation**: Starts Gazebo with the robot (simple, room or empty world)
-- **Launch: Robot hardware**: Starts the robot software. The motors do not move until the CAN driver exists
+- **CAN: Create vcan0**: Creates the virtual CAN bus
+- **Launch: Simulation over CAN**: Same as the room world, through the simulated IO board
+- **Launch: Robot hardware**: Starts the robot software. The motors do not move until the IO board has its new firmware
 - **Launch: Navigation**: Drives to goals in the simulation, with a new or a saved map
 - **Launch: Record a map while driving yourself**: Builds a map without navigation
 - **Map: Save**: Saves the current map

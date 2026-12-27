@@ -6,10 +6,6 @@ repositories:
     type: git
     url: https://github.com/SupersonicBeeRobotics/comb_description.git
     version: lyrical
-  sbrobotics_interfaces:
-    type: git
-    url: https://github.com/SupersonicBeeRobotics/sbrobotics_interfaces.git
-    version: lyrical
   sbrobotics_control:
     type: git
     url: https://github.com/SupersonicBeeRobotics/sbrobotics_control.git

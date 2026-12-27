@@ -217,6 +217,46 @@
             }
         },
         {
+            "label": "CAN: Create vcan0",
+            "type": "process",
+            "command": "bash",
+            "args": [
+                "${workspaceFolder}/scripts/setup.sh",
+                "can"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Launch: Simulation over CAN (room world)",
+            "type": "process",
+            "command": "bash",
+            "args": [
+                "${workspaceFolder}/scripts/setup.sh",
+                "run",
+                "ros2",
+                "launch",
+                "comb_simulation",
+                "sim.launch.py",
+                "world:=room",
+                "can_interface:=vcan0"
+            ],
+            // Gazebo windows are garbled on the WSLg D3D12 driver, so render in software.
+            "options": {
+                "env": {
+                    "GALLIUM_DRIVER": "llvmpipe"
+                }
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
             "label": "Launch: Navigation with a new map (simulation)",
             "type": "process",
             "command": "bash",
