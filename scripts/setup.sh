@@ -40,8 +40,9 @@ PY
     rosdep install --from-paths "${paths[@]}" --ignore-src --rosdistro "$distro" -y
     ;;
   build)
-    colcon build --base-paths "$src" --symlink-install --packages-up-to "${@:-${targets[@]}}" \
-      --cmake-args -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+    # Set through the environment: as a -D argument, CMake warns in packages without targets.
+    export CMAKE_EXPORT_COMPILE_COMMANDS=ON
+    colcon build --base-paths "$src" --symlink-install --packages-up-to "${@:-${targets[@]}}"
     # One compile_commands.json for IntelliSense and clang-tidy.
     python3 - "$work/build" <<'PY'
 import glob, json, os, sys
