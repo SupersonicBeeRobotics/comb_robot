@@ -47,6 +47,7 @@ SOFTWARE.
   <exec_depend>joint_state_broadcaster</exec_depend>
   <exec_depend>controller_manager</exec_depend>
   <exec_depend>joy</exec_depend>
+  <exec_depend>robot_localization</exec_depend>
   <exec_depend>teleop_twist_joy</exec_depend>
   <exec_depend>teleop_twist_keyboard</exec_depend>
   <exec_depend>sbrobotics_joy</exec_depend>

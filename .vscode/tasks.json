@@ -192,6 +192,82 @@
             }
         },
         {
+            "label": "Launch: Simulation (room world)",
+            "type": "process",
+            "command": "bash",
+            "args": [
+                "${workspaceFolder}/scripts/setup.sh",
+                "run",
+                "ros2",
+                "launch",
+                "comb_simulation",
+                "sim.launch.py",
+                "world:=room"
+            ],
+            // Gazebo windows are garbled on the WSLg D3D12 driver, so render in software.
+            "options": {
+                "env": {
+                    "GALLIUM_DRIVER": "llvmpipe"
+                }
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
+            "label": "Launch: Navigation with a new map (simulation)",
+            "type": "process",
+            "command": "bash",
+            "args": [
+                "${workspaceFolder}/scripts/setup.sh",
+                "run",
+                "ros2",
+                "launch",
+                "comb_navigation",
+                "navigation.launch.py",
+                "use_sim_time:=true",
+                "localization:=slam"
+            ],
+            // Gazebo windows are garbled on the WSLg D3D12 driver, so render in software.
+            "options": {
+                "env": {
+                    "GALLIUM_DRIVER": "llvmpipe"
+                }
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
+            "label": "Launch: RViz navigation view (simulation)",
+            "type": "process",
+            "command": "bash",
+            "args": [
+                "${workspaceFolder}/scripts/setup.sh",
+                "run",
+                "ros2",
+                "launch",
+                "comb_viz",
+                "view_navigation.launch.py",
+                "use_sim_time:=true"
+            ],
+            // Gazebo windows are garbled on the WSLg D3D12 driver, so render in software.
+            "options": {
+                "env": {
+                    "GALLIUM_DRIVER": "llvmpipe"
+                }
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
             "label": "Launch: Simulation (empty world)",
             "type": "process",
             "command": "bash",

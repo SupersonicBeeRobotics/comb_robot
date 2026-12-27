@@ -1,0 +1,92 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Fixed Frame: map
+    Background Color: 48; 48; 48
+    Frame Rate: 30
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 1
+      Plane Cell Count: 20
+      Color: 110; 110; 110
+    - Class: rviz_default_plugins/RobotModel
+      Name: RobotModel
+      Enabled: true
+      Description Source: Topic
+      Description Topic: {Value: /robot_description, Depth: 5, History Policy: Keep Last, Reliability Policy: Reliable, Durability Policy: Transient Local}
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: false
+    - Class: rviz_default_plugins/LaserScan
+      Name: Lidar
+      Enabled: true
+      Style: Points
+      Size (Pixels): 4
+      Color Transformer: FlatColor
+      Color: 255; 80; 60
+      Topic: {Value: /laserscan, Depth: 5, History Policy: Keep Last, Reliability Policy: Best Effort, Durability Policy: Volatile}
+    - Class: rviz_default_plugins/Map
+      Name: Map
+      Enabled: true
+      Alpha: 0.7
+      Color Scheme: map
+      Topic: {Value: /map, Depth: 5, History Policy: Keep Last, Reliability Policy: Reliable, Durability Policy: Transient Local}
+      Update Topic: {Value: /map_updates, Depth: 5, History Policy: Keep Last, Reliability Policy: Reliable, Durability Policy: Volatile}
+    - Class: rtabmap_rviz_plugins/MapGraph
+      Name: Map graph
+      Enabled: true
+      Topic: {Value: /rtabmap/mapGraph, Depth: 5, History Policy: Keep Last, Reliability Policy: Reliable, Durability Policy: Volatile}
+    - Class: rtabmap_rviz_plugins/MapCloud
+      Name: Map cloud
+      Enabled: true
+      Style: Points
+      Size (Pixels): 2
+      Color Transformer: RGB8
+      Topic: {Value: /rtabmap/mapData, Depth: 5, History Policy: Keep Last, Reliability Policy: Reliable, Durability Policy: Volatile}
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Kinect front points
+      Enabled: false
+      Style: Points
+      Size (Pixels): 2
+      Color Transformer: AxisColor
+      Topic: {Value: /kinect_front/depth/image_raw/points, Depth: 5, History Policy: Keep Last, Reliability Policy: Best Effort, Durability Policy: Volatile}
+    - Class: rviz_default_plugins/Image
+      Name: Kinect front image
+      Enabled: false
+      Topic: {Value: /kinect_front/rgb/image_raw, Depth: 5, History Policy: Keep Last, Reliability Policy: Best Effort, Durability Policy: Volatile}
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Kinect back points
+      Enabled: false
+      Style: Points
+      Size (Pixels): 2
+      Color Transformer: AxisColor
+      Topic: {Value: /kinect_back/depth/image_raw/points, Depth: 5, History Policy: Keep Last, Reliability Policy: Best Effort, Durability Policy: Volatile}
+    - Class: rviz_default_plugins/Image
+      Name: Kinect back image
+      Enabled: false
+      Topic: {Value: /kinect_back/rgb/image_raw, Depth: 5, History Policy: Keep Last, Reliability Policy: Best Effort, Durability Policy: Volatile}
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/SetInitialPose
+      Topic: {Value: /initialpose, Depth: 5, History Policy: Keep Last, Reliability Policy: Reliable, Durability Policy: Volatile}
+    - Class: rviz_default_plugins/SetGoal
+      Topic: {Value: /goal_pose, Depth: 5, History Policy: Keep Last, Reliability Policy: Reliable, Durability Policy: Volatile}
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Name: Current View
+      Distance: 12
+      Pitch: 0.8
+      Target Frame: <Fixed Frame>
+Window Geometry:
+  Width: 1400
+  Height: 900

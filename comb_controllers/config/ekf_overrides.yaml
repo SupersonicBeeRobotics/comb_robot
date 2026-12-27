@@ -1,0 +1,4 @@
+# With the EKF running, only the EKF may publish odom -> base_link.
+comb_velocity_controller:
+  ros__parameters:
+    enable_odom_tf: false

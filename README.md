@@ -25,10 +25,10 @@ The container runs as your host user and mounts `~/.ssh`, `~/.claude`, `~/.codex
 - **comb_robot**: Metapackage, everything the robot computer needs
 - **comb_bringup**: Launch file, parameters and udev rules for the real robot
 - **comb_controllers**: Controller configuration and teleop
-- **comb_navigation**: Maps, and Nav2 configuration once it exists
+- **comb_navigation**: Maps, localization and navigation
 - **comb_viz**: RViz configurations (not installed on the robot)
 
-The [legacy](legacy/README.md) folder keeps the original ROS 1 files. It is not built.
+Sensors that still need a driver are listed in [docs/SENSORS_TODO.md](docs/SENSORS_TODO.md).
 
 ## Repositories
 
@@ -45,9 +45,10 @@ Below is a list of tasks configured for this project:
 - **Workspace: Test**: Runs the tests
 - **Workspace: Clean build**: Removes build, install and log
 - **Static Analysis**: Runs clang-format, cppcheck and shellcheck
-- **Launch: Simulation**: Starts Gazebo with the robot (simple or empty world)
+- **Launch: Simulation**: Starts Gazebo with the robot (simple, room or empty world)
 - **Launch: Robot hardware**: Starts the robot software. The motors do not move until the CAN driver exists
-- **Launch: RViz**: Opens the model or robot view
+- **Launch: Navigation**: Drives to goals in the simulation while building a map
+- **Launch: RViz**: Opens the model, robot or navigation view
 - **Teleop**: Keyboard or joystick control, for the simulation or the robot
 
 ## Robot computer
