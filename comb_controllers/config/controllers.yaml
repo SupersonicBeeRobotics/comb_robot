@@ -30,8 +30,8 @@ comb_velocity_controller:
 
     linear.x:
       has_velocity_limits: true
-      min_velocity: -1.0
-      max_velocity: 0.8
+      min_velocity: -4.0
+      max_velocity: 4.0
       has_acceleration_limits: true
       min_acceleration: -2.0
       max_acceleration: 2.0

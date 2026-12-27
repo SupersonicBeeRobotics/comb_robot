@@ -243,6 +243,65 @@
             }
         },
         {
+            "label": "Launch: Navigation with a saved map (simulation)",
+            "type": "process",
+            "command": "bash",
+            "args": [
+                "${workspaceFolder}/scripts/setup.sh",
+                "run",
+                "ros2",
+                "launch",
+                "comb_navigation",
+                "navigation.launch.py",
+                "use_sim_time:=true",
+                "map:=${workspaceFolder}/comb_navigation/maps/${input:map}.yaml"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
+            "label": "Launch: Record a map while driving yourself (simulation)",
+            "type": "process",
+            "command": "bash",
+            "args": [
+                "${workspaceFolder}/scripts/setup.sh",
+                "run",
+                "ros2",
+                "launch",
+                "comb_navigation",
+                "slam.launch.py",
+                "use_sim_time:=true"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
+            "label": "Map: Save",
+            "type": "process",
+            "command": "bash",
+            "args": [
+                "${workspaceFolder}/scripts/setup.sh",
+                "run",
+                "ros2",
+                "run",
+                "nav2_map_server",
+                "map_saver_cli",
+                "-f",
+                "${workspaceFolder}/comb_navigation/maps/${input:map}"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
             "label": "Launch: RViz navigation view (simulation)",
             "type": "process",
             "command": "bash",
@@ -442,6 +501,12 @@
         }
     ],
     "inputs": [
+        {
+            "id": "map",
+            "type": "promptString",
+            "description": "Map name, in comb_navigation/maps. Saving overwrites a map with the same name",
+            "default": "my_map"
+        },
         {
             "id": "package",
             "type": "promptString",

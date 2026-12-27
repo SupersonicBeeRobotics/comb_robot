@@ -35,6 +35,58 @@ Sensors that still need a driver are listed in [docs/SENSORS_TODO.md](docs/SENSO
 - **comb.repos**: Repositories for the robot computer
 - **comb_dev.repos**: Same plus `comb_simulation` and `sbrobotics_simulation`, used by the dev container
 
+## Drive and navigate in simulation
+
+Start each task with **Terminal > Run Task**. Every task opens its own terminal, Ctrl+C in it stops the task.
+
+### Drive yourself
+
+1. **Launch: Simulation (room world)**
+2. **Teleop: Joystick (simulation)** or **Teleop: Keyboard (simulation)**
+
+The joystick drives at 2 m/s, at 0.5 m/s while button 4 is held and at 4 m/s while button 5 is held. See [comb_controllers](comb_controllers/README.md).
+
+### Drive to a goal
+
+1. **Launch: Simulation (room world)**
+2. **Launch: Navigation with a new map (simulation)**
+3. **Launch: RViz navigation view (simulation)**
+4. In RViz, click **2D Goal Pose**, then click the target on the map and drag in the direction Comb should face
+
+A new goal replaces the old one. To cancel the current goal:
+
+```bash
+ros2 service call /navigate_to_pose/_action/cancel_goal action_msgs/srv/CancelGoal
+```
+
+### Avoid obstacles
+
+This is always active during navigation. Comb plans around everything that the lidar or the Kinects see, and slows down or stops when something gets too close.
+
+To try it, set a goal and place a box from the Gazebo toolbar on the path. The path in RViz moves around it.
+
+> Note: With the joystick or keyboard nothing stops Comb in front of an obstacle.
+
+### Record a new map
+
+1. **Launch: Simulation (room world)**
+2. **Launch: Record a map while driving yourself (simulation)**
+3. **Launch: RViz navigation view (simulation)**, to watch the map grow
+4. **Teleop: Joystick (simulation)**, hold button 4 and drive slowly through the whole area
+5. **Map: Save**, while the recording still runs. The map is saved in `comb_navigation/maps`
+
+**Launch: Navigation with a new map** records a map too, so you can also explore with goals and save it with **Map: Save**.
+
+### Use a saved map
+
+1. **Launch: Simulation (room world)**
+2. **Launch: Navigation with a saved map (simulation)** and enter the map name
+3. **Launch: RViz navigation view (simulation)**
+
+Comb assumes that it starts where the recording started. If the lidar points do not match the walls, click **2D Pose Estimate** and show the real position and direction.
+
+> Note: Stop recording before you use a saved map. Only one of them can run at a time.
+
 ## VS Code tasks
 
 Below is a list of tasks configured for this project:
@@ -47,7 +99,9 @@ Below is a list of tasks configured for this project:
 - **Static Analysis**: Runs clang-format, cppcheck and shellcheck
 - **Launch: Simulation**: Starts Gazebo with the robot (simple, room or empty world)
 - **Launch: Robot hardware**: Starts the robot software. The motors do not move until the CAN driver exists
-- **Launch: Navigation**: Drives to goals in the simulation while building a map
+- **Launch: Navigation**: Drives to goals in the simulation, with a new or a saved map
+- **Launch: Record a map while driving yourself**: Builds a map without navigation
+- **Map: Save**: Saves the current map
 - **Launch: RViz**: Opens the model, robot or navigation view
 - **Teleop**: Keyboard or joystick control, for the simulation or the robot
 

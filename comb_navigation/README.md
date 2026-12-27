@@ -11,20 +11,14 @@ Maps, localization and navigation of the Comb Rover. Start the robot or the simu
 - **amcl.launch.py**, **slam.launch.py**, **rtabmap.launch.py**: The same localization without navigation
 - **gps.launch.py**: Outdoor position from GPS, wheels and IMU. Do not combine it with the ones above
 
-## Try it in simulation
+How to set goals, record maps and use them is described in the [main README](../README.md#drive-and-navigate-in-simulation).
 
-```bash
-ros2 launch comb_simulation sim.launch.py world:=room
-ros2 launch comb_navigation navigation.launch.py use_sim_time:=true localization:=slam
-ros2 launch comb_viz view_navigation.launch.py use_sim_time:=true
-```
-
-Set a goal in RViz with **2D Goal Pose**. Save the finished map with:
+Save the map of a running recording:
 
 ```bash
 ros2 run nav2_map_server map_saver_cli -f my_map
 ```
 
-> Note: Do not drive with the joystick or keyboard while Comb drives to a goal. Both control the wheels directly.
+> Note: Do not drive with the joystick or keyboard while Comb drives to a goal. Both control the wheels directly. A joystick with a released stick does not disturb.
 
 > Note: `maps/map.yaml` is the map of the original Comb Rover. It does not match the simulated worlds.

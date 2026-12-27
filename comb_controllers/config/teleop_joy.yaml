@@ -5,23 +5,30 @@ extended_joy_node:
     inverse_movement: 3
     lights: 5
     horn: 0
+    # Three speeds: normal (2 m/s), slow (0.5 m/s) while slow_button is held and
+    # fast (4 m/s) while fast_button is held.
+    slow_button: 4
+    fast_button: 5
+    slow_scale_linear: 0.25
+    slow_scale_angular: 0.67
 
 teleop_twist_joy:
   ros__parameters:
     axis_linear:
       x: 1
     scale_linear:
-      x: 1.0
-    scale_linear_turbo:
       x: 2.0
+    # The wheels reach about 4.27 m/s. The rest is kept for steering.
+    scale_linear_turbo:
+      x: 4.0
     axis_angular:
       yaw: 0
     scale_angular:
       yaw: 1.5
     scale_angular_turbo:
-      yaw: 2.5
-    enable_button: 4
-    enable_turbo_button: 5
+      yaw: 1.0
+    require_enable_button: false
+    enable_turbo_button: 5  # Same as fast_button
 
 joy_node:
   ros__parameters:
